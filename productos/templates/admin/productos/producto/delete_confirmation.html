@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+  <h1>¿Seguro que quieres eliminar el producto "{{ object }}"?</h1>
+  <div class="alert alert-danger">
+    Esta acción eliminará <strong>definitivamente</strong> el producto y los objetos relacionados.
+  </div>
+  {% if deleted_objects %}
+    <p>Los siguientes objetos serán eliminados:</p>
+    <ul>
+      {% for obj in deleted_objects %}
+        <li>{{ obj }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="post" value="yes">
+    <input type="submit" value="Sí, eliminar">
+    <a href="{{ admin_urlname|default:'' }}">Cancelar</a>
+  </form>
+{% endblock %}
